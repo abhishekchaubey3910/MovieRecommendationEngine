@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movie Recommendation System</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <main class="app-shell">
+        <header class="intro">
+            <p class="eyebrow">Movie Recommendation System</p>
+            <h1>Choose a genre and an industry.</h1>
+            <p class="intro-copy">Give it a try.</p>
+        </header>
+
+        <form id="preferenceForm" class="selection-layout">
+            <section class="selection-card">
+                <div class="section-copy">
+                    <h2>Select Genre</h2>
+                    <p>Pick one genre or keep it open with all genres.</p>
+                </div>
+                <div id="genreOptions" class="choice-grid"></div>
+            </section>
+
+            <section class="selection-card">
+                <div class="section-copy">
+                    <h2>Select Industry</h2>
+                    <p>Indian includes Malayalam, Hindi, Tamil, Telugu, Bengali, Assamese, and Kannada. World Cinema includes all industries.</p>
+                </div>
+                <div class="industry-grid">
+                    <label class="industry-option">
+                        <input type="radio" name="industry" value="Indian">
+                        <span>
+                            <strong>Indian</strong>
+                            <small>Malayalam, Hindi, Tamil, Telugu, Bengali, Assamese, Kannada</small>
+                        </span>
+                    </label>
+                    <label class="industry-option">
+                        <input type="radio" name="industry" value="Hollywood">
+                        <span>
+                            <strong>Hollywood</strong>
+                            <small>English-language studio and mainstream U.S. cinema</small>
+                        </span>
+                    </label>
+                    <label class="industry-option">
+                        <input type="radio" name="industry" value="World Cinema" checked>
+                        <span>
+                            <strong>World Cinema</strong>
+                            <small>Includes Indian, Hollywood, and all global industries</small>
+                        </span>
+                    </label>
+                </div>
+            </section>
+        </form>
+
+        <section class="results-panel">
+            <div class="results-header">
+                <div>
+                    <p class="results-kicker">Recommendations</p>
+                    <h2 id="resultHeading">Top picks for you</h2>
+                </div>
+                <span id="resultSummary" class="result-summary"></span>
+            </div>
+            <div id="recommendationList" class="results-grid"></div>
+        </section>
+    </main>
+
+    <script src="/app.js"></script>
+</body>
+</html>
