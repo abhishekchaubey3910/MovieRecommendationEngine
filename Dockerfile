@@ -1,14 +1,20 @@
-FROM eclipse-temurin:24-jdk
+FROM eclipse-temurin:21-jdk AS build
 
 WORKDIR /app
 
+COPY pom.xml .
+COPY .mvn/ .mvn/
+COPY mvnw .
+RUN chmod +x mvnw
 COPY src/ src/
-COPY web/ web/
 
-RUN find src -name "*.java" > sources.txt && \
-    mkdir -p out && \
-    javac -d out @sources.txt
+RUN ./mvnw package -DskipTests -q
+
+FROM eclipse-temurin:21-jre
+
+WORKDIR /app
+COPY --from=build /app/target/*.jar app.jar
 
 EXPOSE 8080
 
-CMD ["sh", "-c", "java -cp out imdb.app.ImdbMovieApp ${PORT:-8080}"]
+CMD ["java", "-jar", "app.jar"]

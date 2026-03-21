@@ -1,6 +1,6 @@
 # Movie Recommendation System
 
-A self-contained Java web application that recommends movies using a very simple interface:
+A Spring Boot web application that recommends movies using a simple interface:
 
 - choose one `genre`
 - choose one `industry`
@@ -15,35 +15,41 @@ A self-contained Java web application that recommends movies using a very simple
   - Hollywood
   - World Cinema
 - Indian catalog includes Malayalam, Hindi, Tamil, Telugu, Bengali, Assamese, and Kannada movies
+- World Cinema includes Korean, Japanese, French, Spanish, Latin American, German, Italian, Scandinavian, Iranian, Chinese, Thai, Turkish, and Brazilian films
+- TMDB API integration for live movie data
 - Bright pink-themed responsive frontend
-- Java backend API serving recommendations to the browser
+- Spring Boot REST API backend
 
 ## Tech Stack
 
-- Java 24
-- JDK built-in `HttpServer`
-- HTML
-- CSS
-- JavaScript
+- Java 21
+- Spring Boot 3.4
+- Maven
+- TMDB API
+- HTML / CSS / JavaScript
 
 ## Project Structure
 
-- `src/` Java source code
-- `web/` static frontend assets
-- compiled classes are generated into a temporary folder when you run the app
+- `src/main/java/` — Java source code (Spring Boot)
+- `src/main/resources/static/` — frontend assets (HTML, CSS, JS)
+- `src/main/resources/application.properties` — configuration
+- `pom.xml` — Maven build file
 
 ## How It Works
 
-1. The browser loads the frontend from the `web/` folder.
-2. Java starts a local server on `localhost`.
+1. The browser loads the frontend from Spring Boot's static resources.
+2. Spring Boot starts an embedded Tomcat server.
 3. The frontend asks the backend for available genres using `/api/genres`.
 4. When you select a genre or industry, the frontend calls `/api/recommendations`.
-5. The Java backend filters the in-memory movie dataset and ranks the best matches.
+5. The backend filters the movie dataset (fallback + TMDB) and ranks the best matches.
 6. The results are shown instantly in the browser.
 
 ## Run
 
-Open Command Prompt or PowerShell in the project root.
+### Prerequisites
+
+- Java 21+ installed
+- Maven installed (or use the Maven wrapper)
 
 ### Command Prompt
 
@@ -57,49 +63,30 @@ run.bat
 .\run.ps1
 ```
 
-Then open:
+### Maven Directly
 
-[http://localhost:8080](http://localhost:8080)
-
-## If Port 8080 Is Busy
-
-Run on another port:
-
-```cmd
-run.bat 8081
+```bash
+mvn spring-boot:run
 ```
 
-or
+Then open: [http://localhost:8080](http://localhost:8080)
 
-```powershell
-.\run.ps1 8081
+## TMDB API
+
+The app uses [The Movie Database (TMDB)](https://www.themoviedb.org/) API to fetch additional movies. Set your API key:
+
+```bash
+set TMDB_API_KEY=your_api_key_here
 ```
 
-Then open:
+Or edit `src/main/resources/application.properties`.
 
-[http://localhost:8081](http://localhost:8081)
+## Docker
 
-## Manual Compile And Run
-
-```powershell
-$buildDir = Join-Path $env:TEMP "imdb-java-build"
-New-Item -ItemType Directory -Force $buildDir | Out-Null
-javac -d $buildDir (Get-ChildItem -Path src -Recurse -Filter *.java | ForEach-Object { $_.FullName })
-java -cp $buildDir imdb.app.ImdbMovieApp
+```bash
+docker build -t movie-app .
+docker run -p 8080:8080 -e TMDB_API_KEY=your_key movie-app
 ```
-
-
-### What Railway Uses
-
-- `Dockerfile` builds the Java app inside the container
-- `.dockerignore` keeps unnecessary files out of the build context
-- `ImdbMovieApp.java` reads Railway's `PORT` environment variable automatically
-
-### Notes
-
-- No Maven or Gradle setup is required for Railway because Docker handles the build.
-- You do not need to set the port manually on Railway.
-- If you update the code later, push to GitHub again and Railway can redeploy the latest commit.
 
 ## To Stop The App
 
